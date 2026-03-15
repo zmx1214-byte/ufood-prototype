@@ -1,0 +1,1119 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+  --red:#E8384F;--red-l:#FFF0F2;--red-m:#FFCDD5;
+  --red-g:linear-gradient(135deg,#E8384F,#D42A5B);
+  --orange:#E87B35;--orange-l:#FFF4EC;
+  --bg:#FAF8F6;--card:#fff;
+  --ink:#1A1420;--ink2:#5C5468;--ink3:#9E95A8;
+  --border:rgba(0,0,0,.06);--border2:rgba(0,0,0,.1);
+  --green:#1AAA55;--green-bg:#EAFAF0;
+  --purple:#6C5CE7;--purple-bg:#F3F0FF;
+  --amber:#D4940A;--amber-bg:#FFFBEB;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 30px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);
+  --shadow-glow:0 4px 20px rgba(232,56,79,.2);
+  --glass:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.4);
+}
+.wrap{display:flex;justify-content:center;padding:20px 0;background:#F0ECE6;border-radius:24px}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:48px;border:1px solid rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.12),0 4px 16px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.5)}
+
+.sb{height:50px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 8px;position:absolute;top:0;left:0;right:0;z-index:60}
+.sb-t{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.2px}
+.sb-i{font-size:11px;color:var(--ink);letter-spacing:1.5px;font-weight:500}
+
+.map-layer{position:absolute;inset:0;z-index:0}
+.map-layer svg{width:100%;height:100%}
+
+.topbar{position:absolute;top:50px;left:0;right:0;z-index:30;padding:8px 14px}
+.tb-inner{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:22px;border:1px solid var(--glass-border);padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-lg)}
+.tb-row{display:flex;align-items:center;gap:8px}
+.logo{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-0.4px;white-space:nowrap}
+.logo em{background:var(--red-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.loc-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:12px;padding:4px 10px;cursor:pointer;white-space:nowrap;margin-left:auto;transition:all .2s;font-weight:500}
+.loc-btn:hover{background:rgba(255,255,255,.95);box-shadow:var(--shadow-sm)}
+.loc-pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2s infinite;flex-shrink:0;box-shadow:0 0 6px rgba(232,56,79,.5)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0;position:relative;transition:all .2s}
+.icon-btn:hover{background:rgba(255,255,255,.95);box-shadow:var(--shadow-sm);transform:scale(1.05)}
+.n-dot{position:absolute;top:4px;right:4px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px rgba(232,56,79,.4)}
+
+.search-row{display:flex;align-items:center;gap:7px}
+.search-box{flex:1;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:14px;padding:8px 12px;min-width:0;transition:all .2s}
+.search-box:focus-within{background:rgba(255,255,255,.9);border-color:var(--red);box-shadow:0 0 0 3px rgba(232,56,79,.1)}
+.search-box input{flex:1;border:none;background:none;font-size:13px;color:var(--ink);outline:none;font-family:inherit;min-width:0;font-weight:500}
+.search-box input::placeholder{color:var(--ink3);font-weight:400}
+.si{font-size:13px;color:var(--ink3);flex-shrink:0}
+.vt-wrap{display:flex;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:12px;overflow:hidden;flex-shrink:0}
+.vt{width:56px;height:34px;border:none;background:none;font-size:11px;font-weight:600;font-family:inherit;color:var(--ink3);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.vt.on{background:var(--red-g);color:#fff;box-shadow:0 2px 8px rgba(232,56,79,.3)}
+
+.map-chips{position:absolute;top:196px;left:0;right:0;z-index:25;display:flex;gap:7px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.map-chips::-webkit-scrollbar{display:none}
+.mfc{white-space:nowrap;padding:7px 16px;border-radius:20px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .2s;flex-shrink:0;border:1px solid rgba(255,255,255,.5);box-shadow:var(--shadow-sm)}
+.mfc:hover{background:rgba(255,255,255,.9);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.mfc.on{background:var(--red-g);color:#fff;border-color:transparent;box-shadow:var(--shadow-glow)}
+
+.bs-wrap{position:absolute;left:0;right:0;z-index:40;transition:transform .38s cubic-bezier(.32,.72,.24,1)}
+.bs-hidden{transform:translateY(120%)}
+.bs-show{transform:translateY(0)}
+.nearby-wrap{bottom:72px}
+.detail-wrap{bottom:72px}
+
+.nearby-hd{padding:10px 16px 6px;display:flex;align-items:center;justify-content:space-between}
+.nearby-hd-t{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.nearby-hd-c{font-size:11px;color:var(--ink3);font-weight:500}
+.nearby-strip{padding:0 14px 12px;overflow-x:auto;scrollbar-width:none;display:flex;gap:10px}
+.nearby-strip::-webkit-scrollbar{display:none}
+.ns-card{flex-shrink:0;width:144px;background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:all .25s;box-shadow:var(--shadow-sm)}
+.ns-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ns-card.sel{border-color:var(--red);border-width:2px;box-shadow:var(--shadow-glow)}
+.ns-img{height:72px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative}
+.ns-bdg{position:absolute;top:7px;right:7px;font-size:9px;padding:3px 8px;border-radius:10px;font-weight:600;letter-spacing:.2px}
+.bdg-lo{background:var(--green-bg);color:var(--green)}.bdg-md{background:var(--orange-l);color:var(--orange)}.bdg-hi{background:var(--red-l);color:var(--red)}
+.ns-body{padding:8px 10px 10px}
+.ns-name{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-row{display:flex;align-items:center;gap:5px}
+.ns-stars{font-size:11px;color:var(--orange);font-weight:600}
+.ns-dist{font-size:10px;color:var(--ink3);font-weight:500}
+.out-range-note{font-size:11px;color:var(--ink3);padding:0 14px 8px;font-style:italic}
+
+.bs-detail{background:#fff;border-radius:24px 24px 0 0;border-top:1px solid var(--border);box-shadow:0 -8px 30px rgba(0,0,0,.08)}
+.bs-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:10px auto 0}
+.bs-scroll{max-height:440px;overflow-y:auto;padding-bottom:12px;scrollbar-width:none}
+.bs-scroll::-webkit-scrollbar{display:none}
+.bs-d-img{height:100px;margin:12px 14px 12px;border-radius:18px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.bs-d-inner{padding:0 14px}
+.bs-d-name{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-0.3px}
+.bs-d-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.bs-stars{font-size:12px;color:var(--orange);font-weight:600}
+.bs-price{font-size:12px;color:var(--green);font-weight:600}
+.bs-dist2{font-size:11px;color:var(--ink2);font-weight:500}
+.bs-cp{font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;letter-spacing:.2px}
+.cp-lo{background:var(--green-bg);color:var(--green)}.cp-md{background:var(--orange-l);color:var(--orange)}.cp-hi{background:var(--red-l);color:var(--red)}
+
+.bs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.bs-stat{background:var(--bg);border-radius:14px;padding:10px 5px;text-align:center;border:1px solid var(--border)}
+.bs-sv{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.bs-sl{font-size:9px;color:var(--ink3);margin-top:3px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.bs-sv.hi{color:var(--red)}.bs-sv.lo{color:var(--green)}
+
+.price-table{background:linear-gradient(135deg,#FFFBEB,#FFF6D6);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1px solid rgba(212,148,10,.15)}
+.pt-title{font-size:11px;font-weight:600;color:var(--amber);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.pt-rows{display:flex;gap:8px}
+.pt-item{flex:1;background:rgba(255,255,255,.85);border-radius:12px;padding:8px 6px;text-align:center;border:1px solid rgba(212,148,10,.12);transition:all .2s}
+.pt-item:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.pt-platform{font-size:9px;color:var(--ink3);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.pt-price{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.pt-price.best{color:var(--red)}
+.pt-badge{font-size:8px;background:var(--red-g);color:#fff;border-radius:6px;padding:2px 6px;margin-top:3px;display:inline-block;font-weight:600;letter-spacing:.3px}
+
+.buddy-in-detail{background:linear-gradient(135deg,#F3F0FF,#EDE8FF);border-radius:16px;padding:12px 14px;margin-bottom:12px;border:1px solid rgba(108,92,231,.12)}
+.bid-title{font-size:11px;font-weight:600;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.bid-group{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.bid-avs{display:flex;gap:-4px}
+.bid-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;border:2px solid #fff;box-shadow:var(--shadow-sm)}
+.bid-text{font-size:11px;color:var(--ink2);flex:1;font-weight:500}
+.bid-btn{font-size:11px;padding:6px 14px;border-radius:10px;background:linear-gradient(135deg,#6C5CE7,#7C6CF7);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(108,92,231,.3);transition:all .2s}
+.bid-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(108,92,231,.4)}
+
+.warn-status{font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:3px;letter-spacing:.2px}
+.ws-pending{background:var(--red-l);color:var(--red)}
+.ws-handled{background:var(--green-bg);color:var(--green)}
+.ws-progress{background:var(--amber-bg);color:var(--amber)}
+
+.bs-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.bs-tag{font-size:11px;padding:4px 12px;border-radius:12px;background:var(--bg);color:var(--ink2);border:1px solid var(--border);font-weight:500;transition:all .15s}
+.bs-tag:hover{background:rgba(0,0,0,.04)}
+.bs-tag.hot{background:var(--red-l);color:var(--red);border-color:var(--red-m)}
+.bs-btns{display:flex;gap:8px;padding:0 14px 0}
+.bsb{flex:1;padding:12px;border-radius:14px;border:1px solid var(--border2);background:#fff;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;text-align:center;color:var(--ink);transition:all .2s}
+.bsb:hover{background:var(--bg);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.bsb.go{background:var(--red-g);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.bsb.go:hover{box-shadow:0 6px 24px rgba(232,56,79,.3);transform:translateY(-1px)}
+
+.panel{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,.24,1)}
+.panel.show{transform:translateY(0)}
+.panel-spacer{height:200px;flex-shrink:0;cursor:pointer;position:relative}
+.back-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:7px 16px;font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:5px;border:1px solid var(--glass-border);box-shadow:var(--shadow-md);font-weight:500}
+.panel-body{background:var(--bg);border-radius:24px 24px 0 0;flex:1;display:flex;flex-direction:column;border-top:1px solid var(--border);overflow:hidden;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.panel-handle-row{height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.panel-handle{width:36px;height:4px;background:var(--border2);border-radius:2px}
+.back-bar{display:flex;align-items:center;gap:8px;padding:0 14px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.back-btn{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;color:var(--ink2);transition:all .2s;box-shadow:var(--shadow-sm)}
+.back-btn:hover{background:var(--bg);transform:translateY(-1px)}
+.list-mode-lbl{font-size:12px;color:var(--ink3);flex:1;text-align:center;font-weight:500}
+.ai-btn-sm{display:flex;align-items:center;gap:4px;padding:6px 14px;border-radius:12px;border:none;background:var(--red-g);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;color:#fff;box-shadow:var(--shadow-glow);transition:all .2s}
+.ai-btn-sm:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,56,79,.3)}
+.panel-filters{padding:8px 14px 10px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.panel-filters::-webkit-scrollbar{display:none}
+.pfc{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--ink2);font-size:12px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .2s;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.pfc:hover{background:var(--bg);transform:translateY(-1px)}
+.pfc.on{background:var(--red-g);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.panel-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.panel-scroll::-webkit-scrollbar{display:none}
+
+.lcard{background:#fff;border-radius:22px;margin:0 14px 12px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:all .25s;box-shadow:var(--shadow-sm)}
+.lcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(0,0,0,.08)}
+.lcard.open{border-color:rgba(0,0,0,.1);box-shadow:var(--shadow-md)}
+.lc-img{height:92px;display:flex;align-items:center;justify-content:center;position:relative}
+.lc-bdg{position:absolute;top:8px;right:10px;font-size:10px;padding:4px 10px;border-radius:12px;font-weight:600;letter-spacing:.2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lc-friend{position:absolute;bottom:8px;left:10px;display:flex;align-items:center;gap:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 10px;border-radius:12px;font-weight:500}
+.lc-body{padding:12px 14px 0}
+.lc-name{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-0.3px;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.warn-pip{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;box-shadow:0 0 6px rgba(232,56,79,.4)}
+.lc-priority{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.lc-dist{font-size:13px;font-weight:600;color:var(--ink)}
+.lc-wait-big{font-size:13px;font-weight:600;color:var(--green)}
+.lc-crowd-big{font-size:13px;font-weight:600}
+.lc-sub{display:flex;align-items:center;gap:7px;margin-bottom:0}
+.lc-stars{font-size:11px;color:var(--orange);font-weight:600}
+.lc-price{font-size:11px;color:var(--ink2);font-weight:500}
+
+.price-pills{display:flex;gap:5px;padding:8px 14px 0;flex-wrap:wrap}
+.pp{font-size:10px;padding:4px 10px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--ink2);display:flex;align-items:center;gap:3px;font-weight:500;transition:all .15s}
+.pp.best{background:linear-gradient(135deg,#FFFBEB,#FFF3D0);border-color:rgba(212,148,10,.2);color:var(--amber);font-weight:600}
+.pp .pp-plat{color:var(--ink3)}
+.lc-tags{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 12px}
+.ltag{font-size:10px;padding:3px 10px;border-radius:10px;background:var(--bg);color:var(--ink2);border:1px solid var(--border);font-weight:500}
+.ltag.hot{background:var(--red-l);color:var(--red);border-color:var(--red-m)}
+.lc-expand{border-top:1px solid var(--border);background:linear-gradient(180deg,var(--bg),#F5F3F0);padding:12px 14px;display:none}
+.lcard.open .lc-expand{display:block}
+.ex-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ex-it{font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:3px;font-weight:500}
+.ev{font-weight:700;color:var(--ink)}
+.warn-row{background:var(--red-l);border-radius:12px;padding:8px 12px;font-size:11px;color:var(--red);margin-bottom:10px;font-weight:500;border:1px solid rgba(232,56,79,.1)}
+.ex-btns{display:flex;gap:7px}
+.exb{flex:1;padding:9px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:11px;font-family:inherit;font-weight:600;cursor:pointer;text-align:center;color:var(--ink);transition:all .2s;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.exb:hover{background:var(--bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.exb.go{background:var(--red-g);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.exb.go:hover{box-shadow:0 6px 20px rgba(232,56,79,.3)}
+.range-note{font-size:11px;color:var(--ink3);padding:4px 14px 0;font-style:italic}
+
+.fullpanel{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;background:var(--bg)}
+.fullpanel.show{display:flex}
+.fp-scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding:0 0 80px}
+.fp-scroll::-webkit-scrollbar{display:none}
+.fp-spacer{height:60px;flex-shrink:0}
+.setup-hero{margin:14px 14px 10px;background:linear-gradient(135deg,#FFF0F2,#FFE4E8);border-radius:22px;border:1.5px solid var(--red-m);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .25s;box-shadow:var(--shadow-sm)}
+.setup-hero:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:linear-gradient(135deg,#FFEAEE,#FFDDE4)}
+.sh-icon{font-size:28px}
+.sh-t{font-size:15px;font-weight:700;color:var(--red);letter-spacing:-.2px}
+.sh-s{font-size:11px;color:var(--ink2);margin-top:3px;font-weight:500}
+.sh-arr{margin-left:auto;font-size:20px;color:var(--red);font-weight:300}
+.sec-hd{font-size:14px;font-weight:700;color:var(--ink);padding:6px 14px 10px;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.2px}
+.sec-sub{font-size:11px;font-weight:500;color:var(--ink3)}
+.gcard{background:#fff;border-radius:22px;margin:0 14px 12px;border:1px solid var(--border);padding:16px;box-shadow:var(--shadow-sm);transition:all .25s}
+.gcard:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.gcard.hot{border-color:var(--red);border-width:2px;box-shadow:var(--shadow-glow)}
+.gc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.gc-r{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.gc-t{font-size:11px;color:var(--ink3);margin-top:3px;font-weight:500}
+.ai-pill{font-size:10px;padding:4px 12px;border-radius:12px;background:linear-gradient(135deg,#F3F0FF,#EDE8FF);color:var(--purple);font-weight:600;white-space:nowrap;border:1px solid rgba(108,92,231,.12)}
+.gc-avs{display:flex;gap:7px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.mch{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:4px 10px 4px 4px;box-shadow:var(--shadow-sm);transition:all .15s}
+.mch:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.mav{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.a1{background:var(--red-l);color:var(--red)}.a2{background:#E8F4FF;color:#0055AA}.a3{background:var(--green-bg);color:var(--green)}.a4{background:var(--purple-bg);color:var(--purple)}.a5{background:var(--orange-l);color:var(--orange)}
+.mn{font-size:11px;color:var(--ink);font-weight:500}
+.add-m{width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--border2);background:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink3);cursor:pointer;transition:all .2s}
+.add-m:hover{border-color:var(--red);color:var(--red);background:var(--red-l)}
+.gc-rs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.gr{font-size:10px;padding:4px 10px;border-radius:10px;background:var(--bg);color:var(--ink2);border:1px solid var(--border);font-weight:500}
+.gr.m{background:linear-gradient(135deg,#F3F0FF,#EDE8FF);color:var(--purple);border-color:rgba(108,92,231,.15)}
+.gc-btn{width:100%;padding:12px;border-radius:16px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;color:var(--ink);transition:all .2s;box-shadow:var(--shadow-sm)}
+.gc-btn:hover{background:var(--bg);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.gc-btn.hot-btn{background:var(--red-g);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.gc-btn.hot-btn:hover{box-shadow:0 6px 24px rgba(232,56,79,.3);transform:translateY(-1px)}
+.comm-cta{margin:14px 14px 10px;background:#fff;border-radius:20px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .25s;box-shadow:var(--shadow-sm)}
+.comm-cta:hover{border-color:var(--red);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.ctrow{display:flex;gap:7px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none}
+.ctrow::-webkit-scrollbar{display:none}
+.ct{padding:7px 16px;border-radius:16px;border:1px solid var(--border);background:#fff;font-size:12px;font-family:inherit;color:var(--ink2);cursor:pointer;font-weight:600;transition:all .2s;flex-shrink:0;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.ct:hover{background:var(--bg);transform:translateY(-1px)}
+.ct.on{background:var(--red-g);border-color:transparent;color:#fff;box-shadow:var(--shadow-glow)}
+.pcard{background:#fff;border-radius:20px;margin:0 14px 12px;border:1px solid var(--border);padding:14px;box-shadow:var(--shadow-sm);transition:all .25s}
+.pcard:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.pcard.warn{border-color:var(--red-m);border-width:1.5px}
+.pc-hd{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.plbl{font-size:10px;padding:3px 10px;border-radius:10px;font-weight:600;letter-spacing:.2px}
+.lbl-w{background:var(--red-l);color:var(--red)}.lbl-e{background:var(--purple-bg);color:var(--purple)}.lbl-t{background:var(--green-bg);color:var(--green)}
+.pt{font-size:10px;color:var(--ink3);margin-left:auto;font-weight:500}
+.pc-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:-.2px}
+.pc-body{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:10px;font-weight:400}
+.pc-foot{display:flex;align-items:center}
+.pc-by{font-size:10px;color:var(--ink3);font-weight:500}
+.upv{margin-left:auto;padding:5px 14px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:11px;font-family:inherit;cursor:pointer;color:var(--ink2);transition:all .2s;font-weight:600;box-shadow:var(--shadow-sm)}
+.upv:hover{background:var(--bg);transform:translateY(-1px)}
+.upv.v{background:var(--red-l);border-color:var(--red-m);color:var(--red);box-shadow:0 2px 8px rgba(232,56,79,.15)}
+.prof-top{margin:14px 14px 12px;background:#fff;border-radius:22px;border:1px solid var(--border);padding:18px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow-sm)}
+.pav{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#FFF0F2,#FFE4E8);display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--red-m);flex-shrink:0;box-shadow:0 2px 10px rgba(232,56,79,.15)}
+.p-name{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.p-sch{font-size:11px;color:var(--ink3);margin-top:4px;font-weight:500}
+.p-nums{display:flex;gap:18px;margin-left:auto;text-align:center;flex-shrink:0}
+.pnv{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.pnl{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:500}
+.pref-b{background:#fff;border-radius:20px;margin:0 14px 12px;border:1px solid var(--border);padding:14px 16px;box-shadow:var(--shadow-sm)}
+.pb-t{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.ptg-row{display:flex;gap:6px;flex-wrap:wrap}
+.ptg{font-size:12px;padding:6px 14px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;font-weight:600;transition:all .2s;box-shadow:var(--shadow-sm)}
+.ptg:hover{background:var(--bg);transform:translateY(-1px)}
+.ptg.sel{background:var(--red-l);border-color:var(--red);color:var(--red);box-shadow:0 2px 8px rgba(232,56,79,.12)}
+.hrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.hrow:last-child{border-bottom:none}
+.hrn{font-size:13px;font-weight:600;color:var(--ink)}
+.hrd{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:500}
+.hrc{font-size:12px;color:var(--orange);margin-left:auto;font-weight:600}
+
+.bg1{background:linear-gradient(135deg,#FFD8C0,#FFC4B0)}
+.bg2{background:linear-gradient(135deg,#C4EEE0,#A8E0D0)}
+.bg3{background:linear-gradient(135deg,#FFD0BC,#FFB8A4)}
+.bg4{background:linear-gradient(135deg,#DDD0FF,#CCC0FF)}
+.bg5{background:linear-gradient(135deg,#FFE0BC,#FFD4A4)}
+.bg6{background:linear-gradient(135deg,#C0DAFF,#A8CAFF)}
+
+.bnav{height:72px;border-top:1px solid var(--border);display:flex;align-items:stretch;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);position:absolute;bottom:0;left:0;right:0;z-index:50;padding-bottom:8px}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;padding:6px 0;transition:all .2s}
+.bn-ic{font-size:20px;line-height:1;transition:all .25s cubic-bezier(.32,.72,.24,1)}
+.bn-lb{font-size:10px;color:var(--ink3);font-weight:600;transition:all .25s}
+.bn.on .bn-lb{background:var(--red-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bn.on .bn-ic{transform:scale(1.15) translateY(-1px)}
+.bn:active .bn-ic{transform:scale(.92)}
+
+.map-chips-wrap{position:absolute;top:196px;left:0;right:0;z-index:25}
+.filter-main{display:flex;gap:6px;padding:0 14px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.filter-main::-webkit-scrollbar{display:none}
+.filter-sep{width:1px;height:20px;background:rgba(0,0,0,.1);flex-shrink:0;margin:0 2px}
+.filter-toggle{white-space:nowrap;padding:6px 12px;border-radius:16px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink2);font-size:11px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .2s;flex-shrink:0;border:1px solid rgba(255,255,255,.5);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:3px}
+.filter-toggle.has-filter{background:var(--red-g);color:#fff;border-color:transparent}
+.filter-panel{display:none;margin-top:6px;padding:8px 14px 10px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:16px;margin-left:14px;margin-right:14px;border:1px solid var(--glass-border);box-shadow:var(--shadow-md);animation:fadeIn .18s}
+.filter-panel.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.fp-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.fp-row:last-child{margin-bottom:0}
+.fp-label{font-size:10px;font-weight:600;color:var(--ink3);width:32px;flex-shrink:0}
+.fp-opts{display:flex;gap:4px;flex-wrap:wrap}
+.fp-opt{padding:4px 10px;border-radius:10px;font-size:10px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .12s;background:rgba(255,255,255,.6);border:1px solid var(--border)}
+.fp-opt:hover{background:#fff}
+.fp-opt.on{background:var(--red-l);color:var(--red);border-color:var(--red-m);font-weight:600}
+
+.zoom-controls{position:absolute;bottom:152px;right:14px;z-index:26;display:flex;flex-direction:column;gap:4px}
+.zoom-btn{width:36px;height:36px;border-radius:50%;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:300;color:var(--ink);transition:all .15s;font-family:inherit;line-height:1}
+.zoom-btn:hover{background:#fff;transform:scale(1.08)}
+.zoom-btn:active{transform:scale(.94)}
+.map-layer{position:absolute;inset:0;z-index:0;overflow:hidden;touch-action:none}
+.map-layer svg{width:100%;height:100%;transform-origin:center center;transition:transform .1s ease-out}
+
+.ns-img img,.lc-img img,.bs-d-img img{width:100%;height:100%;object-fit:cover}
+.ns-img{overflow:hidden}
+.lc-img{overflow:hidden}
+.bs-d-img{overflow:hidden}
+</style>
+
+<div class="wrap"><div class="phone">
+  <div class="sb"><span class="sb-t">9:41</span><span class="sb-i">▲▲ WiFi ▐</span></div>
+
+  <div class="map-layer">
+    <svg viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs>
+        <pattern id="grass" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#D4E8C0"/><circle cx="2" cy="2" r=".6" fill="#C8E0B4"/><circle cx="6" cy="6" r=".6" fill="#C8E0B4"/></pattern>
+        <pattern id="grid" patternUnits="userSpaceOnUse" width="30" height="30"><rect width="30" height="30" fill="none"/><path d="M30 0V30M0 30H30" stroke="#E8E2D8" stroke-width=".3"/></pattern>
+        <filter id="bldgShadow"><feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-opacity=".08"/></filter>
+      </defs>
+      <rect width="390" height="844" fill="#F0EBE0"/>
+      <rect width="390" height="844" fill="url(#grid)"/>
+
+      <!-- 校园绿化带 -->
+      <rect x="15" y="60" width="360" height="520" rx="20" fill="#E8F0DA" opacity=".4"/>
+      <path d="M20,80 Q60,55 140,65 Q200,55 280,70 Q340,60 370,80 L370,560 Q300,575 200,568 Q100,575 20,560 Z" fill="url(#grass)" opacity=".35"/>
+
+      <!-- 荷塘/近春园 -->
+      <ellipse cx="300" cy="140" rx="55" ry="35" fill="#B8D8F0" opacity=".7"/>
+      <ellipse cx="290" cy="138" rx="42" ry="26" fill="#A4CCE8"/>
+      <ellipse cx="310" cy="148" rx="12" ry="6" fill="#8EC0DE" opacity=".5"/>
+      <text x="300" y="142" text-anchor="middle" font-size="8" fill="#5A8CAE" font-weight="600" font-family="Inter,sans-serif">近春园·荷塘</text>
+
+      <!-- 主干道：学堂路 (南北) -->
+      <rect x="168" y="0" width="18" height="844" fill="#F8F5F0" rx="2"/>
+      <rect x="168" y="0" width="18" height="844" fill="none" stroke="#E0DAD0" stroke-width=".5" rx="2"/>
+      <text x="177" y="620" text-anchor="middle" font-size="7" fill="#B0A898" font-weight="500" font-family="Inter,sans-serif" writing-mode="tb">学 堂 路</text>
+
+      <!-- 横向道路：清华路 -->
+      <rect x="0" y="248" width="390" height="16" fill="#F8F5F0" rx="2"/>
+      <rect x="0" y="248" width="390" height="16" fill="none" stroke="#E0DAD0" stroke-width=".5" rx="2"/>
+      <text x="55" y="259" text-anchor="middle" font-size="7" fill="#B0A898" font-weight="500" font-family="Inter,sans-serif">清 华 路</text>
+
+      <!-- 横向道路：成府路 -->
+      <rect x="0" y="430" width="390" height="14" fill="#F8F5F0" rx="2"/>
+      <text x="55" y="440" text-anchor="middle" font-size="7" fill="#B0A898" font-weight="500" font-family="Inter,sans-serif">成 府 路</text>
+
+      <!-- 小路网格 -->
+      <line x1="80" y1="60" x2="80" y2="580" stroke="#EAE4DA" stroke-width="4" stroke-linecap="round"/>
+      <line x1="280" y1="60" x2="280" y2="580" stroke="#EAE4DA" stroke-width="4" stroke-linecap="round"/>
+      <line x1="0" y1="340" x2="390" y2="340" stroke="#EAE4DA" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="0" y1="190" x2="390" y2="190" stroke="#EAE4DA" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- 建筑群：紫荆公寓(宿舍区) -->
+      <rect x="196" y="180" width="28" height="22" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <rect x="228" y="180" width="28" height="22" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <rect x="196" y="206" width="28" height="22" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <rect x="228" y="206" width="28" height="22" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <text x="225" y="240" text-anchor="middle" font-size="7.5" fill="#8A8078" font-weight="600" font-family="Inter,sans-serif">紫荆公寓</text>
+
+      <!-- 建筑群：学生综合服务楼(C楼) -->
+      <rect x="30" y="275" width="55" height="40" rx="4" fill="#D8D2C8" filter="url(#bldgShadow)"/>
+      <rect x="90" y="280" width="40" height="30" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <text x="60" y="300" text-anchor="middle" font-size="6.5" fill="#8A8078" font-weight="600" font-family="Inter,sans-serif">综合服务楼</text>
+
+      <!-- 建筑群：清芬食堂/紫荆食堂 -->
+      <rect x="134" y="265" width="30" height="20" rx="3" fill="#E2DBCF" filter="url(#bldgShadow)"/>
+      <text x="149" y="279" text-anchor="middle" font-size="5.5" fill="#8A8078" font-weight="500" font-family="Inter,sans-serif">清芬食堂</text>
+
+      <!-- 建筑群：东区商业/照澜院 -->
+      <rect x="210" y="285" width="45" height="30" rx="4" fill="#D8D2C8" filter="url(#bldgShadow)"/>
+      <rect x="260" y="288" width="40" height="25" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <rect x="305" y="285" width="35" height="28" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <text x="270" y="326" text-anchor="middle" font-size="7.5" fill="#8A8078" font-weight="600" font-family="Inter,sans-serif">照澜院商业区</text>
+
+      <!-- 教学楼群：西区 -->
+      <rect x="22" y="345" width="50" height="35" rx="4" fill="#D5CFC5" filter="url(#bldgShadow)"/>
+      <rect x="22" y="385" width="40" height="30" rx="3" fill="#D5CFC5" filter="url(#bldgShadow)"/>
+      <text x="47" y="366" text-anchor="middle" font-size="6" fill="#8A8078" font-weight="500" font-family="Inter,sans-serif">第六教学楼</text>
+
+      <!-- 南门区域 -->
+      <rect x="30" y="460" width="50" height="35" rx="4" fill="#D8D2C8" filter="url(#bldgShadow)"/>
+      <rect x="85" y="458" width="45" height="30" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <text x="55" y="508" text-anchor="middle" font-size="7" fill="#8A8078" font-weight="600" font-family="Inter,sans-serif">南门餐饮区</text>
+
+      <!-- 东南区域 -->
+      <rect x="200" y="460" width="55" height="35" rx="4" fill="#D8D2C8" filter="url(#bldgShadow)"/>
+      <rect x="260" y="458" width="50" height="30" rx="3" fill="#DDD6CC" filter="url(#bldgShadow)"/>
+      <text x="250" y="508" text-anchor="middle" font-size="7" fill="#8A8078" font-weight="600" font-family="Inter,sans-serif">万人大食堂</text>
+
+      <!-- 西门标记 -->
+      <rect x="2" y="296" width="22" height="12" rx="3" fill="#C8202A" opacity=".15"/>
+      <text x="13" y="305" text-anchor="middle" font-size="6" fill="#C8202A" font-weight="600" font-family="Inter,sans-serif">西门</text>
+
+      <!-- 东门标记 -->
+      <rect x="366" y="296" width="22" height="12" rx="3" fill="#C8202A" opacity=".15"/>
+      <text x="377" y="305" text-anchor="middle" font-size="6" fill="#C8202A" font-weight="600" font-family="Inter,sans-serif">东门</text>
+
+      <!-- 南门标记 -->
+      <rect x="170" y="560" width="22" height="12" rx="3" fill="#C8202A" opacity=".15"/>
+      <text x="181" y="569" text-anchor="middle" font-size="6" fill="#C8202A" font-weight="600" font-family="Inter,sans-serif">南门</text>
+
+      <!-- 北门标记 -->
+      <rect x="170" y="55" width="22" height="12" rx="3" fill="#C8202A" opacity=".15"/>
+      <text x="181" y="64" text-anchor="middle" font-size="6" fill="#C8202A" font-weight="600" font-family="Inter,sans-serif">北门</text>
+
+      <!-- 树木装饰 -->
+      <circle cx="50" cy="120" r="6" fill="#B8D4A0" opacity=".6"/><circle cx="62" cy="108" r="5" fill="#A8C890" opacity=".5"/>
+      <circle cx="115" cy="100" r="5" fill="#B8D4A0" opacity=".6"/><circle cx="130" cy="115" r="7" fill="#A8C890" opacity=".4"/>
+      <circle cx="340" cy="180" r="5" fill="#B8D4A0" opacity=".5"/><circle cx="355" cy="170" r="6" fill="#A8C890" opacity=".4"/>
+      <circle cx="150" cy="350" r="5" fill="#B8D4A0" opacity=".5"/><circle cx="140" cy="365" r="4" fill="#A8C890" opacity=".4"/>
+      <circle cx="320" cy="350" r="6" fill="#B8D4A0" opacity=".4"/><circle cx="335" cy="365" r="5" fill="#A8C890" opacity=".5"/>
+      <circle cx="100" cy="450" r="5" fill="#B8D4A0" opacity=".5"/>
+
+      <!-- 用户位置 -->
+      <circle cx="175" cy="308" r="22" fill="#E8384F" opacity=".08"/>
+      <circle cx="175" cy="308" r="12" fill="#E8384F" opacity=".15"/>
+      <circle cx="175" cy="308" r="7" fill="#E8384F"/>
+      <circle cx="175" cy="308" r="3" fill="#fff"/>
+      <circle cx="175" cy="308" r="70" fill="none" stroke="#E8384F" stroke-width="1" stroke-dasharray="5,4" opacity=".25" id="dRing"/>
+
+      <line id="routeLine" x1="175" y1="308" x2="175" y2="308" stroke="#E8384F" stroke-width="2.5" stroke-dasharray="6,4" opacity="0" stroke-linecap="round"/>
+      <g id="poiG"></g>
+    </svg>
+  </div>
+
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-row">
+        <div class="logo"><em>大学城</em>美食</div>
+        <div class="loc-btn" onclick="sendPrompt('切换校区')"><span class="loc-pulse"></span>清华大学 ▾</div>
+        <div class="icon-btn"><span style="font-size:14px">🔔</span><div class="n-dot"></div></div>
+      </div>
+      <div class="search-row">
+        <div class="search-box"><span class="si">🔍</span><input placeholder="搜餐厅、菜系…" oninput="liveSearch(this.value)"></div>
+        <div class="vt-wrap">
+          <button class="vt on" id="vt-map" onclick="setView('map',this)">🗺 地图</button>
+          <button class="vt" id="vt-list" onclick="setView('list',this)">☰ 列表</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-chips-wrap" id="mapChips">
+    <div class="filter-main">
+      <button class="mfc on" onclick="setMF(this,'')">全部</button>
+      <button class="mfc" onclick="setMF(this,'小吃')">小吃</button>
+      <button class="mfc" onclick="setMF(this,'中餐')">中餐</button>
+      <button class="mfc" onclick="setMF(this,'快餐')">快餐</button>
+      <button class="mfc" onclick="setMF(this,'饮品')">饮品</button>
+      <button class="mfc" onclick="setMF(this,'西餐')">西餐</button>
+      <div class="filter-sep"></div>
+      <button class="filter-toggle" id="filterToggle" onclick="toggleFilterPanel()">⚙ 筛选</button>
+    </div>
+    <div class="filter-panel" id="filterPanel">
+      <div class="fp-row">
+        <span class="fp-label">区域</span>
+        <div class="fp-opts">
+          <span class="fp-opt on" onclick="setArea(this,'')">全校</span>
+          <span class="fp-opt" onclick="setArea(this,'东区')">东区</span>
+          <span class="fp-opt" onclick="setArea(this,'西区')">西区</span>
+          <span class="fp-opt" onclick="setArea(this,'南区')">南门</span>
+          <span class="fp-opt" onclick="setArea(this,'北区')">北区</span>
+          <span class="fp-opt" onclick="setArea(this,'校外')">校外</span>
+        </div>
+      </div>
+      <div class="fp-row">
+        <span class="fp-label">评分</span>
+        <div class="fp-opts">
+          <span class="fp-opt on" onclick="setRating(this,0)">不限</span>
+          <span class="fp-opt" onclick="setRating(this,4.5)">4.5+</span>
+          <span class="fp-opt" onclick="setRating(this,4.0)">4.0+</span>
+        </div>
+      </div>
+      <div class="fp-row">
+        <span class="fp-label">价位</span>
+        <div class="fp-opts">
+          <span class="fp-opt on" onclick="setPrice(this,0)">不限</span>
+          <span class="fp-opt" onclick="setPrice(this,1)">¥10内</span>
+          <span class="fp-opt" onclick="setPrice(this,2)">¥20内</span>
+          <span class="fp-opt" onclick="setPrice(this,3)">¥50内</span>
+        </div>
+      </div>
+      <div class="fp-row">
+        <span class="fp-label">排序</span>
+        <div class="fp-opts">
+          <span class="fp-opt on" onclick="setSort(this,'dist')">距离</span>
+          <span class="fp-opt" onclick="setSort(this,'rating')">评分</span>
+          <span class="fp-opt" onclick="setSort(this,'price')">价格</span>
+          <span class="fp-opt" onclick="setSort(this,'crowd')">人少</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="zoom-controls" id="zoomControls">
+    <button class="zoom-btn" onclick="zoomMap(1)">+</button>
+    <button class="zoom-btn" onclick="zoomMap(-1)">−</button>
+  </div>
+
+  <div class="bs-wrap nearby-wrap bs-show" id="nearbyWrap">
+    <div class="nearby-hd"><span class="nearby-hd-t">附近餐厅</span><span class="nearby-hd-c" id="poiCnt">6个地点</span></div>
+    <div class="nearby-strip" id="nearbyStrip"></div>
+  </div>
+
+  <div class="bs-wrap detail-wrap bs-hidden" id="detailSheet">
+    <div class="bs-detail">
+      <div class="bs-handle"></div>
+      <div class="bs-scroll" id="bsCnt"></div>
+    </div>
+  </div>
+
+  <!-- LIST PANEL (smooth slide-up) -->
+  <div class="panel" id="listPanel">
+    <div class="panel-spacer" onclick="setView('map', document.getElementById('vt-map'))">
+      <div class="back-hint">↓ 拖下去回到地图</div>
+    </div>
+    <div class="panel-body">
+      <div class="panel-handle-row" onclick="setView('map', document.getElementById('vt-map'))"><div class="panel-handle"></div></div>
+      <div class="back-bar">
+        <button class="back-btn" onclick="setView('map', document.getElementById('vt-map'))">← 地图</button>
+        <span class="list-mode-lbl" id="listModeLabel">列表模式</span>
+        <button class="ai-btn-sm" onclick="sendPrompt('今天吃什么？AI帮我推荐')">🎲 吃什么</button>
+      </div>
+      <div class="panel-filters" id="panelFilters">
+        <button class="pfc on" onclick="setF(this,'')">全部</button>
+        <button class="pfc" onclick="setF(this,'小吃')">小吃</button>
+        <button class="pfc" onclick="setF(this,'中餐')">中餐</button>
+        <button class="pfc" onclick="setF(this,'快餐')">快餐</button>
+        <button class="pfc" onclick="setF(this,'饮品')">饮品</button>
+        <button class="pfc" onclick="setF(this,'西餐')">西餐</button>
+        <button class="pfc" onclick="setF(this,'¥10内')">¥10内</button>
+        <button class="pfc" onclick="setF(this,'人少')">人少</button>
+        <button class="pfc" onclick="setF(this,'4.5+')">⭐4.5+</button>
+        <button class="pfc" onclick="setF(this,'东区')">📍东区</button>
+        <button class="pfc" onclick="setF(this,'南区')">📍南区</button>
+      </div>
+      <div class="panel-scroll" id="listScroll"></div>
+    </div>
+  </div>
+
+  <!-- BUDDY PANEL -->
+  <div class="fullpanel" id="buddyPanel">
+    <div class="fp-spacer"></div>
+    <div class="fp-scroll">
+      <div class="setup-hero" onclick="sendPrompt('AI帮我组局：根据我的口味和今天空闲时间匹配2-3位同学一起去合适的餐厅')">
+        <div class="sh-icon">🎲</div>
+        <div><div class="sh-t">AI帮我组个局</div><div class="sh-s">口味 · 宿舍位置 · 空闲时间 三重匹配</div></div>
+        <div class="sh-arr">›</div>
+      </div>
+      <div style="display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none">
+        <div style="flex-shrink:0;background:linear-gradient(135deg,var(--red-l),#FFE4E8);border-radius:14px;padding:10px 14px;text-align:center;min-width:70px;border:1px solid var(--red-m)">
+          <div style="font-size:20px;font-weight:700;color:var(--red)">7</div><div style="font-size:10px;color:var(--ink2);font-weight:500">进行中</div>
+        </div>
+        <div style="flex-shrink:0;background:linear-gradient(135deg,var(--purple-bg),#EDE8FF);border-radius:14px;padding:10px 14px;text-align:center;min-width:70px;border:1px solid rgba(108,92,231,.15)">
+          <div style="font-size:20px;font-weight:700;color:var(--purple)">23</div><div style="font-size:10px;color:var(--ink2);font-weight:500">本周组局</div>
+        </div>
+        <div style="flex-shrink:0;background:linear-gradient(135deg,var(--green-bg),#D5F5E3);border-radius:14px;padding:10px 14px;text-align:center;min-width:70px;border:1px solid rgba(26,170,85,.15)">
+          <div style="font-size:20px;font-weight:700;color:var(--green)">89%</div><div style="font-size:10px;color:var(--ink2);font-weight:500">匹配成功</div>
+        </div>
+      </div>
+      <div class="sec-hd">今日推荐饭局 <span class="sec-sub">AI已为你匹配 · 7个局</span></div>
+      <div id="groupList"></div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY PANEL -->
+  <div class="fullpanel" id="commPanel">
+    <div class="fp-spacer"></div>
+    <div class="fp-scroll">
+      <div style="display:flex;gap:8px;padding:0 14px 10px">
+        <div class="comm-cta" style="flex:1;margin:0" onclick="sendPrompt('我要对一家餐厅发布预警')">
+          <span style="font-size:16px">⚠️</span>
+          <div><div style="font-size:12px;font-weight:600;color:var(--ink)">发布预警</div></div>
+        </div>
+        <div class="comm-cta" style="flex:1;margin:0" onclick="sendPrompt('我要写一篇美食攻略')">
+          <span style="font-size:16px">✍️</span>
+          <div><div style="font-size:12px;font-weight:600;color:var(--ink)">写攻略</div></div>
+        </div>
+        <div class="comm-cta" style="flex:1;margin:0" onclick="sendPrompt('我要分享一家宝藏餐厅')">
+          <span style="font-size:16px">💎</span>
+          <div><div style="font-size:12px;font-weight:600;color:var(--ink)">分享</div></div>
+        </div>
+      </div>
+      <div class="ctrow">
+        <button class="ct on" onclick="setCt(this,'all')">全部</button>
+        <button class="ct" onclick="setCt(this,'warn')">预警</button>
+        <button class="ct" onclick="setCt(this,'event')">校园活动</button>
+        <button class="ct" onclick="setCt(this,'tips')">攻略</button>
+      </div>
+      <div id="commList"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE PANEL -->
+  <div class="fullpanel" id="profilePanel">
+    <div class="fp-spacer"></div>
+    <div class="fp-scroll">
+      <div class="prof-top">
+        <div class="pav" style="background:none;border:none;overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+        <div><div class="p-name">李同学</div><div class="p-sch">清华大学 · 计算机系 大三</div></div>
+        <div class="p-nums"><div><div class="pnv">47</div><div class="pnl">去过</div></div><div><div class="pnv">12</div><div class="pnl">组局</div></div><div><div class="pnv">8</div><div class="pnl">攻略</div></div></div>
+      </div>
+      <div style="display:flex;gap:8px;padding:0 14px 12px;overflow-x:auto;scrollbar-width:none">
+        <div style="flex-shrink:0;background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);box-shadow:var(--shadow-sm);min-width:120px">
+          <span style="font-size:20px">🏅</span><div><div style="font-size:11px;font-weight:600;color:var(--ink)">美食达人</div><div style="font-size:9px;color:var(--ink3)">去过30+家</div></div>
+        </div>
+        <div style="flex-shrink:0;background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);box-shadow:var(--shadow-sm);min-width:120px">
+          <span style="font-size:20px">🌶️</span><div><div style="font-size:11px;font-weight:600;color:var(--ink)">辣王认证</div><div style="font-size:9px;color:var(--ink3)">重辣通关</div></div>
+        </div>
+        <div style="flex-shrink:0;background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);box-shadow:var(--shadow-sm);min-width:120px">
+          <span style="font-size:20px">👥</span><div><div style="font-size:11px;font-weight:600;color:var(--ink)">社交达人</div><div style="font-size:9px;color:var(--ink3)">组局12次</div></div>
+        </div>
+      </div>
+      <div class="pref-b">
+        <div class="pb-t">口味偏好</div>
+        <div class="ptg-row">
+          <span class="ptg sel" onclick="this.classList.toggle('sel')">辣味爱好</span>
+          <span class="ptg sel" onclick="this.classList.toggle('sel')">川湘菜</span>
+          <span class="ptg" onclick="this.classList.toggle('sel')">素食友好</span>
+          <span class="ptg sel" onclick="this.classList.toggle('sel')">¥20内</span>
+          <span class="ptg sel" onclick="this.classList.toggle('sel')">快出餐</span>
+          <span class="ptg" onclick="this.classList.toggle('sel')">深夜场</span>
+          <span class="ptg" onclick="this.classList.toggle('sel')">日料</span>
+          <span class="ptg sel" onclick="this.classList.toggle('sel')">烧烤</span>
+        </div>
+      </div>
+      <div class="pref-b">
+        <div class="pb-t">最近去过</div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">老王重庆小面</div><div class="hrd">昨天 · 南区</div></div><span class="hrc">★★★★★</span></div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">星辰咖啡</div><div class="hrd">3天前 · 东区</div></div><span class="hrc">★★★★☆</span></div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">晓峰烤肉饭</div><div class="hrd">1周前 · 北区</div></div><span class="hrc">★★★★★</span></div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">清华园披萨</div><div class="hrd">1周前 · 北区</div></div><span class="hrc">★★★★☆</span></div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">川味麻辣香锅</div><div class="hrd">2周前 · 南区</div></div><span class="hrc">★★★★★</span></div>
+        <div class="hrow"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=80&h=80&fit=crop" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0"><div><div class="hrn">Noodle Bar</div><div class="hrd">3周前 · 校外</div></div><span class="hrc">★★★★☆</span></div>
+      </div>
+      <div class="pref-b">
+        <div class="pb-t">消费统计 · 本月</div>
+        <div style="display:flex;gap:10px;text-align:center">
+          <div style="flex:1;background:var(--bg);border-radius:12px;padding:10px"><div style="font-size:18px;font-weight:700;color:var(--ink)">¥486</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">总消费</div></div>
+          <div style="flex:1;background:var(--bg);border-radius:12px;padding:10px"><div style="font-size:18px;font-weight:700;color:var(--green)">¥72</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">已省下</div></div>
+          <div style="flex:1;background:var(--bg);border-radius:12px;padding:10px"><div style="font-size:18px;font-weight:700;color:var(--ink)">18</div><div style="font-size:9px;color:var(--ink3);margin-top:2px">用餐次数</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <button class="bn on" id="bn-discover" onclick="switchTab('discover',this)"><span class="bn-ic">🍜</span><span class="bn-lb">发现</span></button>
+    <button class="bn" id="bn-buddy" onclick="switchTab('buddy',this)"><span class="bn-ic">👥</span><span class="bn-lb">饭搭子</span></button>
+    <button class="bn" id="bn-comm" onclick="switchTab('comm',this)"><span class="bn-ic">📢</span><span class="bn-lb">社区</span></button>
+    <button class="bn" id="bn-profile" onclick="switchTab('profile',this)"><span class="bn-ic">🎓</span><span class="bn-lb">我的</span></button>
+  </div>
+</div></div>
+
+<script>
+const R=[
+  {id:1,name:"老王重庆小面",emoji:"🍜",cat:"小吃",area:"南区",stars:"4.7",price:"¥",pn:1,dist:320,wait:8,crowd:30,
+   img:"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&h=250&fit=crop",
+   prices:[{p:"抖音",v:"¥9.9",best:true},{p:"美团",v:"¥12"},{p:"到店",v:"¥12"}],
+   warn:null,friends:["张","陈"],delivery:true,reserve:false,tags:["辣味必点","同学推荐"],x:153,y:388,buddy:null},
+  {id:2,name:"三源里越南粉",emoji:"🥣",cat:"中餐",area:"校外",stars:"4.5",price:"¥¥",pn:2,dist:580,wait:15,crowd:72,
+   img:"https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥24",best:true},{p:"饿了么",v:"¥26"},{p:"到店",v:"¥28"}],
+   warn:"高峰期等位30min+",friends:null,delivery:true,reserve:true,tags:["清淡健康","减脂首选"],x:282,y:416,buddy:null},
+  {id:3,name:"晓峰烤肉饭",emoji:"🍖",cat:"快餐",area:"北区",stars:"4.8",price:"¥",pn:1,dist:200,wait:5,crowd:58,
+   img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥14",best:true},{p:"饿了么",v:"¥15"},{p:"到店",v:"¥16"}],
+   warn:null,friends:["小芸"],delivery:true,reserve:false,tags:["份量足","高性价比"],x:238,y:218,buddy:null},
+  {id:4,name:"星辰咖啡",emoji:"☕",cat:"饮品",area:"东区",stars:"4.6",price:"¥¥",pn:2,dist:450,wait:10,crowd:38,
+   img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=250&fit=crop",
+   prices:[{p:"抖音",v:"¥18",best:true},{p:"到店",v:"¥22"},{p:"门店价",v:"¥25"}],
+   warn:null,friends:null,delivery:false,reserve:false,tags:["安静学习","插座充足"],x:318,y:308,buddy:null},
+  {id:5,name:"食堂二楼粤菜",emoji:"🍚",cat:"中餐",area:"西区",stars:"4.3",price:"¥",pn:1,dist:100,wait:12,crowd:82,
+   img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=250&fit=crop",
+   prices:[{p:"饭卡",v:"¥7",best:true},{p:"支付宝",v:"¥8"},{p:"现金",v:"¥8"}],
+   warn:null,friends:["全班"],delivery:false,reserve:false,tags:["学生补贴","刷饭卡"],x:175,y:272,buddy:null},
+  {id:6,name:"Noodle Bar",emoji:"🍝",cat:"西餐",area:"校外",stars:"4.4",price:"¥¥¥",pn:3,dist:780,wait:20,crowd:44,
+   img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&h=250&fit=crop",
+   prices:[{p:"点评",v:"¥48",best:true},{p:"美团",v:"¥52"},{p:"到店",v:"¥58"}],
+   warn:null,friends:null,delivery:false,reserve:true,tags:["拍照打卡","约会首选"],x:80,y:488,buddy:null},
+  {id:7,name:"兰州拉面馆",emoji:"🍜",cat:"小吃",area:"东区",stars:"4.4",price:"¥",pn:1,dist:350,wait:6,crowd:55,
+   img:"https://images.unsplash.com/photo-1547928578-bca3e6a0fa49?w=400&h=250&fit=crop",
+   prices:[{p:"到店",v:"¥12",best:true},{p:"美团",v:"¥14"},{p:"饿了么",v:"¥15"}],
+   warn:null,friends:["赵"],delivery:true,reserve:false,tags:["牛肉面一绝","清真"],x:260,y:268,buddy:null},
+  {id:8,name:"紫荆园食堂",emoji:"🥘",cat:"快餐",area:"北区",stars:"4.2",price:"¥",pn:1,dist:180,wait:10,crowd:88,
+   img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=250&fit=crop",
+   prices:[{p:"饭卡",v:"¥6",best:true},{p:"支付宝",v:"¥7"},{p:"现金",v:"¥7"}],
+   warn:"午高峰人多",friends:["全年级"],delivery:false,reserve:false,tags:["品种多","便宜管饱"],x:210,y:195,buddy:null},
+  {id:9,name:"鲜茶道",emoji:"🧋",cat:"饮品",area:"东区",stars:"4.7",price:"¥",pn:1,dist:400,wait:8,crowd:42,
+   img:"https://images.unsplash.com/photo-1558857563-b371033873b8?w=400&h=250&fit=crop",
+   prices:[{p:"抖音",v:"¥8.9",best:true},{p:"美团",v:"¥12"},{p:"到店",v:"¥14"}],
+   warn:null,friends:["小雨"],delivery:true,reserve:false,tags:["鲜果茶","网红款"],x:310,y:345,buddy:null},
+  {id:10,name:"川味麻辣香锅",emoji:"🌶️",cat:"中餐",area:"南区",stars:"4.6",price:"¥¥",pn:2,dist:420,wait:12,crowd:65,
+   img:"https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥28",best:true},{p:"饿了么",v:"¥30"},{p:"到店",v:"¥35"}],
+   warn:null,friends:null,delivery:true,reserve:false,tags:["麻辣过瘾","自选食材"],x:120,y:465,buddy:null},
+  {id:11,name:"黄焖鸡米饭",emoji:"🍗",cat:"快餐",area:"西区",stars:"4.1",price:"¥",pn:1,dist:150,wait:7,crowd:48,
+   img:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥15",best:true},{p:"饿了么",v:"¥16"},{p:"到店",v:"¥18"}],
+   warn:null,friends:null,delivery:true,reserve:false,tags:["下饭神器","量大"],x:55,y:350,buddy:null},
+  {id:12,name:"清华园披萨",emoji:"🍕",cat:"西餐",area:"北区",stars:"4.5",price:"¥¥",pn:2,dist:280,wait:15,crowd:35,
+   img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥32",best:true},{p:"饿了么",v:"¥35"},{p:"到店",v:"¥38"}],
+   warn:null,friends:["Amy"],delivery:true,reserve:false,tags:["手工现做","芝士拉丝"],x:252,y:185,buddy:null},
+  {id:13,name:"煎饼果子摊",emoji:"🥞",cat:"小吃",area:"西区",stars:"4.3",price:"¥",pn:1,dist:130,wait:3,crowd:25,
+   img:"https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&h=250&fit=crop",
+   prices:[{p:"到店",v:"¥6",best:true},{p:"现金",v:"¥6"},{p:"扫码",v:"¥6"}],
+   warn:null,friends:null,delivery:false,reserve:false,tags:["早餐首选","现做现卖"],x:50,y:290,buddy:null},
+  {id:14,name:"桃李园食堂",emoji:"🍱",cat:"快餐",area:"东区",stars:"4.4",price:"¥",pn:1,dist:360,wait:8,crowd:70,
+   img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=250&fit=crop",
+   prices:[{p:"饭卡",v:"¥8",best:true},{p:"支付宝",v:"¥9"},{p:"现金",v:"¥9"}],
+   warn:null,friends:["班长"],delivery:false,reserve:false,tags:["小炒窗口好","靠窗有位"],x:300,y:275,buddy:null},
+  {id:15,name:"泡泡茶坊",emoji:"🫧",cat:"饮品",area:"南区",stars:"4.8",price:"¥",pn:1,dist:480,wait:5,crowd:30,
+   img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=250&fit=crop",
+   prices:[{p:"抖音",v:"¥7.9",best:true},{p:"美团",v:"¥10"},{p:"到店",v:"¥12"}],
+   warn:null,friends:["学姐"],delivery:true,reserve:false,tags:["波波杯","自习好去处"],x:170,y:475,buddy:null},
+  {id:16,name:"老湘菜馆",emoji:"🥬",cat:"中餐",area:"校外",stars:"4.6",price:"¥¥",pn:2,dist:650,wait:18,crowd:60,
+   img:"https://images.unsplash.com/photo-1525755662778-989d0524087e?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥30",best:true},{p:"饿了么",v:"¥32"},{p:"到店",v:"¥35"}],
+   warn:null,friends:["老乡群"],delivery:true,reserve:true,tags:["正宗湖南味","辣度可选"],x:330,y:455,buddy:null},
+  {id:17,name:"和风便当屋",emoji:"🍱",cat:"快餐",area:"东区",stars:"4.5",price:"¥¥",pn:2,dist:380,wait:10,crowd:32,
+   img:"https://images.unsplash.com/photo-1540648639573-8c848de23f0a?w=400&h=250&fit=crop",
+   prices:[{p:"美团",v:"¥22",best:true},{p:"饿了么",v:"¥24"},{p:"到店",v:"¥25"}],
+   warn:null,friends:null,delivery:true,reserve:false,tags:["日式精致","减脂便当"],x:290,y:220,buddy:null},
+  {id:18,name:"炸鸡小屋",emoji:"🍗",cat:"小吃",area:"南区",stars:"4.3",price:"¥",pn:1,dist:500,wait:6,crowd:52,
+   img:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=250&fit=crop",
+   prices:[{p:"抖音",v:"¥11",best:true},{p:"美团",v:"¥14"},{p:"到店",v:"¥15"}],
+   warn:null,friends:null,delivery:true,reserve:false,tags:["蒜香鸡翅","夜宵"],x:140,y:495,buddy:null},
+  {id:19,name:"芳园食堂三楼",emoji:"🥡",cat:"中餐",area:"北区",stars:"4.2",price:"¥",pn:1,dist:220,wait:10,crowd:75,
+   img:"https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=400&h=250&fit=crop",
+   prices:[{p:"饭卡",v:"¥8",best:true},{p:"支付宝",v:"¥9"},{p:"现金",v:"¥9"}],
+   warn:null,friends:null,delivery:false,reserve:false,tags:["麻辣烫窗口","选择多"],x:195,y:235,buddy:null},
+  {id:20,name:"鲜果时光",emoji:"🥤",cat:"饮品",area:"西区",stars:"4.5",price:"¥",pn:1,dist:160,wait:4,crowd:20,
+   img:"https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=400&h=250&fit=crop",
+   prices:[{p:"到店",v:"¥10",best:true},{p:"美团",v:"¥12"},{p:"饿了么",v:"¥13"}],
+   warn:null,friends:null,delivery:true,reserve:false,tags:["鲜榨果汁","健康"],x:60,y:382,buddy:null},
+];
+const AVS=["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&h=80&fit=crop&crop=face","https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&h=80&fit=crop&crop=face"];
+const GROUPS=[
+  {rest:"🍜 老王重庆小面",time:"今天 12:15",spots:"还差1人",members:[{n:"张同学",av:0,c:"a1"},{n:"陈同学",av:1,c:"a2"}],reasons:["都喜欢辣味","老家都在湖南","南区宿舍近"],match:"口味 95%",hot:true},
+  {rest:"🍖 晓峰烤肉饭",time:"今天 18:30",spots:"还差2人",members:[{n:"刘同学",av:2,c:"a3"},{n:"王同学",av:4,c:"a5"}],reasons:["预算相近","计算机系聚餐","高性价比"],match:"专业匹配",hot:false},
+  {rest:"🥗 清华园披萨",time:"明天 12:00",spots:"还差1人",members:[{n:"林同学",av:3,c:"a4"}],reasons:["都选西餐","午休时间对得上","北区邻居"],match:"生活方式",hot:false},
+  {rest:"🌶️ 川味麻辣香锅",time:"今天 19:00",spots:"还差3人",members:[{n:"孙同学",av:5,c:"a1"},{n:"周同学",av:6,c:"a3"}],reasons:["都爱吃辣","一起拼锅划算","南门聚餐"],match:"口味 88%",hot:true},
+  {rest:"🍱 和风便当屋",time:"明天 11:30",spots:"还差1人",members:[{n:"吴同学",av:7,c:"a2"},{n:"郑同学",av:0,c:"a4"},{n:"钱同学",av:2,c:"a5"}],reasons:["健身饮食","蛋白质充足","东区"],match:"健身搭子",hot:false},
+  {rest:"☕ 星辰咖啡",time:"今天 15:00",spots:"还差2人",members:[{n:"赵同学",av:1,c:"a1"}],reasons:["一起自习","咖啡续命","下午茶"],match:"学习搭子",hot:false},
+  {rest:"🥬 老湘菜馆",time:"周六 18:00",spots:"还差4人",members:[{n:"黄同学",av:4,c:"a3"},{n:"杨同学",av:3,c:"a2"}],reasons:["老乡聚会","AA人均30","校外聚餐"],match:"老乡局",hot:true},
+];
+const COMM=[
+  {type:"warn",title:"⚠️ 东门辣堂卫生问题",body:"有同学吃完后拉肚子，疑似后厨卫生问题。已有3人上报学校后勤，近期建议避开。",by:"匿名同学",byAv:0,time:"2天前",up:89,voted:false,status:"progress",statusText:"学生会已介入",img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=200&fit=crop"},
+  {type:"event",title:"🎉 五道口美食节 × 高校联合",body:"本周六10:00-20:00，凭一卡通享全场8折！清华/北大/北航等10所高校联合举办，50+摊位。",by:"学生会",byAv:1,time:"3天前",up:234,voted:false,status:null,statusText:null,img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=200&fit=crop"},
+  {type:"tips",title:"💡 5家深夜食堂实测攻略",body:"凌晨还开着的5家店实测：煎饼摊(24h)、炸鸡小屋(到2am)、紫荆便利(到1am)等，附各平台最低价对比表。",by:"Foodie小楠",byAv:3,time:"5天前",up:156,voted:false,status:null,statusText:null,img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=200&fit=crop"},
+  {type:"warn",title:"⚠️ 某奶茶店份量严重缩水",body:"鲜茶道旁边那家新开的奶茶店，标注500ml实测只有350ml。多名同学已拍照取证发起投诉。",by:"消费者权益队",byAv:4,time:"1周前",up:67,voted:false,status:"handled",statusText:"商家已整改",img:null},
+  {type:"tips",title:"💰 全平台比价：哪家外卖最便宜",body:"整理了校内20家餐厅在美团/饿了么/抖音的价格对比，结论：抖音券最划算但限量，美团稳定。",by:"省钱达人",byAv:5,time:"1周前",up:203,voted:false,status:null,statusText:null,img:null},
+  {type:"event",title:"🏃 清华美食马拉松打卡赛",body:"集齐10家校内餐厅打卡照，即可兑换学生中心50元餐券。活动持续到月底！",by:"校团委",byAv:6,time:"4天前",up:312,voted:false,status:null,statusText:null,img:"https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=200&fit=crop"},
+  {type:"tips",title:"🥗 健身党的食堂攻略",body:"各食堂高蛋白低脂选择汇总：紫荆园鸡胸饭(8元)、芳园三楼沙拉(12元)、桃李园水煮菜(7元)…",by:"健身小组",byAv:7,time:"3天前",up:178,voted:false,status:null,statusText:null,img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=200&fit=crop"},
+  {type:"warn",title:"⚠️ 成府路烧烤摊涨价预警",body:"原来人均25的烧烤摊最近偷偷涨到人均40了，菜单没换但份量减少。大家注意甄别。",by:"美食侦探",byAv:2,time:"2周前",up:45,voted:false,status:"pending",statusText:"待核实",img:null},
+];
+
+let fCat='',mfCat='',ctFil='all',openCard=null,selPOI=null,currentTab='discover',currentView='map';
+let rangeFilterOn=false;
+const radii=[300,500,800];let rIdx=1;
+const UX=175,UY=308;
+let fArea='',fRating=0,fPrice=0,fSort='dist';
+
+function cInfo(v){return v<40?{t:'人少',bc:'bdg-lo',cc:'cp-lo'}:v<70?{t:'适中',bc:'bdg-md',cc:'cp-md'}:{t:'较挤',bc:'bdg-hi',cc:'cp-hi'};}
+
+function distPx(r){return Math.sqrt((r.x-UX)**2+(r.y-UY)**2);}
+function maxPx(){return radii[rIdx]*70/500;}
+function inRange(r){return distPx(r)<=maxPx();}
+
+function toggleFilterPanel(){
+  document.getElementById('filterPanel').classList.toggle('show');
+}
+function updateFilterToggle(){
+  const has=fArea||fRating||fPrice||fSort!=='dist';
+  const btn=document.getElementById('filterToggle');
+  btn.classList.toggle('has-filter',has);
+  const count=[fArea,fRating,fPrice,fSort!=='dist'].filter(Boolean).length;
+  btn.innerHTML=has?'⚙ 筛选·'+count:'⚙ 筛选';
+}
+function setArea(el,v){
+  fArea=v;
+  el.closest('.fp-opts').querySelectorAll('.fp-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  updateFilterToggle();renderPOIs();renderNearby();
+}
+function setRating(el,v){
+  fRating=v;
+  el.closest('.fp-opts').querySelectorAll('.fp-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  updateFilterToggle();renderPOIs();renderNearby();
+}
+function setPrice(el,v){
+  fPrice=v;
+  el.closest('.fp-opts').querySelectorAll('.fp-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  updateFilterToggle();renderPOIs();renderNearby();
+}
+function setSort(el,v){
+  fSort=v;
+  el.closest('.fp-opts').querySelectorAll('.fp-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  updateFilterToggle();renderPOIs();renderNearby();
+}
+
+let mapZoom=1,mapPanX=0,mapPanY=0;
+const ZOOM_MIN=0.8,ZOOM_MAX=3;
+function applyMapTransform(){
+  const svg=document.querySelector('.map-layer svg');
+  svg.style.transform='scale('+mapZoom+') translate('+mapPanX+'px,'+mapPanY+'px)';
+}
+function zoomMap(dir){
+  const step=0.3;
+  mapZoom=Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,mapZoom+dir*step));
+  if(Math.abs(mapZoom-1)<0.05){mapZoom=1;mapPanX=0;mapPanY=0;}
+  applyMapTransform();
+}
+(function(){
+  const ml=document.querySelector('.map-layer');
+  ml.addEventListener('wheel',function(e){
+    e.preventDefault();
+    zoomMap(e.deltaY<0?1:-1);
+  },{passive:false});
+  let lastDist=0,startPanX=0,startPanY=0,isPanning=false,panStartX=0,panStartY=0;
+  ml.addEventListener('touchstart',function(e){
+    if(e.touches.length===2){
+      lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    } else if(e.touches.length===1&&mapZoom>1){
+      isPanning=true;startPanX=mapPanX;startPanY=mapPanY;
+      panStartX=e.touches[0].clientX;panStartY=e.touches[0].clientY;
+    }
+  });
+  ml.addEventListener('touchmove',function(e){
+    if(e.touches.length===2){
+      e.preventDefault();
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      const scale=d/lastDist;
+      mapZoom=Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,mapZoom*scale));
+      lastDist=d;applyMapTransform();
+    } else if(isPanning&&e.touches.length===1){
+      e.preventDefault();
+      const dx=(e.touches[0].clientX-panStartX)/mapZoom;
+      const dy=(e.touches[0].clientY-panStartY)/mapZoom;
+      mapPanX=startPanX+dx;mapPanY=startPanY+dy;
+      applyMapTransform();
+    }
+  },{passive:false});
+  ml.addEventListener('touchend',function(){isPanning=false;});
+})();
+function applyMapFilters(data){
+  let d=[...data];
+  if(fArea) d=d.filter(r=>r.area===fArea);
+  if(fRating) d=d.filter(r=>parseFloat(r.stars)>=fRating);
+  if(fPrice===1) d=d.filter(r=>r.pn===1);
+  else if(fPrice===2) d=d.filter(r=>r.pn<=2);
+  else if(fPrice===3) d=d.filter(r=>r.pn<=3);
+  if(fSort==='dist') d.sort((a,b)=>a.dist-b.dist);
+  else if(fSort==='rating') d.sort((a,b)=>parseFloat(b.stars)-parseFloat(a.stars));
+  else if(fSort==='price') d.sort((a,b)=>a.pn-b.pn);
+  else if(fSort==='crowd') d.sort((a,b)=>a.crowd-b.crowd);
+  return d;
+}
+
+function renderPOIs(){
+  const g=document.getElementById('poiG');
+  const data=applyMapFilters(mfCat?R.filter(r=>r.cat===mfCat):R);
+  g.innerHTML=data.map(r=>{
+    const sel=selPOI===r.id;
+    const ci=cInfo(r.crowd);
+    const dot=ci.bc==='bdg-lo'?'#1AAA55':ci.bc==='bdg-md'?'#E87B35':'#E8384F';
+    const crowdColor=dot;
+    const onLeft=r.x>280;
+    const cx=onLeft?r.x-98:r.x+22;
+    const cy=r.y-20;
+    const walkMin=Math.round(r.dist/80);
+    const shortName=r.name.length>6?r.name.slice(0,6)+'…':r.name;
+    return `<g onclick="selectPOI(${r.id})" style="cursor:pointer">
+      <circle cx="${r.x}" cy="${r.y}" r="${sel?22:17}" fill="${sel?'#E8384F':'#fff'}" stroke="${sel?'#E8384F':'rgba(232,56,79,.5)'}" stroke-width="${sel?2.5:1.5}"/>
+      <text x="${r.x}" y="${r.y+1}" text-anchor="middle" dominant-baseline="middle" font-size="${sel?15:13}">${r.emoji}</text>
+      <circle cx="${r.x+11}" cy="${r.y-11}" r="5.5" fill="${dot}" stroke="#fff" stroke-width="1.5"/>
+      <rect x="${cx}" y="${cy}" width="74" height="40" rx="8" fill="rgba(255,255,255,.88)" stroke="rgba(0,0,0,.06)" stroke-width=".5" filter="url(#bldgShadow)"/>
+      <text x="${cx+5}" y="${cy+12}" font-size="8" font-weight="700" fill="#1A1420" font-family="Inter,sans-serif">${shortName}</text>
+      <text x="${cx+5}" y="${cy+22}" font-size="7" fill="#E87B35" font-weight="600" font-family="Inter,sans-serif">★${r.stars}</text>
+      <text x="${cx+30}" y="${cy+22}" font-size="6.5" fill="#5C5468" font-weight="500" font-family="Inter,sans-serif">${r.dist}m·${walkMin}min</text>
+      <circle cx="${cx+7}" cy="${cy+32}" r="3" fill="${crowdColor}" opacity=".8"/>
+      <text x="${cx+13}" y="${cy+34.5}" font-size="6.5" fill="${crowdColor}" font-weight="600" font-family="Inter,sans-serif">${ci.t}</text>
+      <text x="${cx+32}" y="${cy+34.5}" font-size="6.5" fill="#5C5468" font-weight="500" font-family="Inter,sans-serif">⏱${r.wait}min</text>
+    </g>`;
+  }).join('');
+  document.getElementById('poiCnt').textContent=data.length+'个地点';
+}
+
+function drawRoute(r){
+  const line=document.getElementById('routeLine');
+  if(r){
+    line.setAttribute('x1',UX);line.setAttribute('y1',UY);
+    line.setAttribute('x2',r.x);line.setAttribute('y2',r.y);
+    line.style.opacity='0.6';
+  } else {
+    line.style.opacity='0';
+  }
+}
+
+function renderNearby(){
+  const data=applyMapFilters(mfCat?R.filter(r=>r.cat===mfCat):R);
+  document.getElementById('nearbyStrip').innerHTML=data.map(r=>{
+    const c=cInfo(r.crowd);
+    return `<div class="ns-card ${selPOI===r.id?'sel':''}" onclick="selectPOI(${r.id})">
+      <div class="ns-img"><img src="${r.img}" alt="${r.name}"><span class="ns-bdg ${c.bc}">${c.t}</span></div>
+      <div class="ns-body"><div class="ns-name">${r.name}</div>
+      <div class="ns-row"><span class="ns-stars">★${r.stars}</span><span class="ns-dist">📍${r.dist}m</span></div></div>
+    </div>`;
+  }).join('');
+}
+
+function selectPOI(id){
+  selPOI=id;
+  renderPOIs();renderNearby();
+  const r=R.find(x=>x.id===id);
+  drawRoute(r);
+  const c=cInfo(r.crowd);
+  document.getElementById('nearbyWrap').className='bs-wrap nearby-wrap bs-hidden';
+  const bestPrice=r.prices.find(p=>p.best);
+  const buddyHtml=r.buddy?`
+    <div class="buddy-in-detail">
+      <div class="bid-title">👥 这里有个饭局正在组</div>
+      <div class="bid-group">
+        <div class="bid-avs">${r.buddy.members.map(m=>`<div class="bid-av ${m.c}" style="margin-left:-4px">${m.n}</div>`).join('')}</div>
+        <div class="bid-text">${r.buddy.time} · ${r.buddy.spots} · ${r.buddy.match}</div>
+        <button class="bid-btn" onclick="sendPrompt('我要加入${r.name}的饭局')">加入 →</button>
+      </div>
+    </div>`:'';
+  document.getElementById('bsCnt').innerHTML=`
+    <div class="bs-d-img" style="margin:12px 14px 12px"><img src="${r.img}" alt="${r.name}"></div>
+    <div class="bs-d-inner">
+      <div class="bs-d-name">${r.name}</div>
+      <div class="bs-d-row">
+        <span class="bs-stars">★${r.stars}</span>
+        <span class="bs-price">${r.price}</span>
+        <span class="bs-dist2">📍${r.dist}m · 步行约${Math.round(r.dist/80)}min</span>
+        <span class="bs-cp ${c.cc}">${c.t}</span>
+      </div>
+      <div class="bs-stats">
+        <div class="bs-stat"><div class="bs-sv">${r.dist}m</div><div class="bs-sl">距离</div></div>
+        <div class="bs-stat"><div class="bs-sv ${r.wait<=8?'lo':''}"">${r.wait}min</div><div class="bs-sl">出餐</div></div>
+        <div class="bs-stat"><div class="bs-sv ${r.crowd>=70?'hi':r.crowd<=40?'lo':''}">${r.crowd}%</div><div class="bs-sl">人气</div></div>
+        <div class="bs-stat"><div class="bs-sv">${r.pn===1?'¥':'¥¥'}</div><div class="bs-sl">价位</div></div>
+      </div>
+      <div class="price-table">
+        <div class="pt-title">🏷️ 各平台价格对比 <span style="font-size:9px;color:var(--ink3);font-weight:400">最低省${bestPrice?bestPrice.v:''}</span></div>
+        <div class="pt-rows">${r.prices.map(p=>`<div class="pt-item"><div class="pt-platform">${p.p}</div><div class="pt-price ${p.best?'best':''}">${p.v}</div>${p.best?'<div class="pt-badge">最低</div>':''}</div>`).join('')}</div>
+      </div>
+      ${buddyHtml}
+      <div class="bs-tags">${r.tags.map(t=>`<span class="bs-tag">${t}</span>`).join('')}${r.friends?`<span class="bs-tag hot">👤${r.friends.join('·')}去过</span>`:''}</div>
+    </div>
+    <div class="bs-btns" style="margin-bottom:4px">
+      <button class="bsb" onclick="closeDetail()">← 返回</button>
+      <button class="bsb" onclick="sendPrompt('导航去${r.name}，步行路线')">🗺 导航 ↗</button>
+      ${r.delivery?`<button class="bsb go" onclick="sendPrompt('帮我在${r.name}用${bestPrice?bestPrice.p:'最低价'}下单')">🛵 最低价下单 ↗</button>`:`<button class="bsb go" onclick="sendPrompt('${r.name}的详细菜单')">详情 ↗</button>`}
+    </div>`;
+  document.getElementById('detailSheet').className='bs-wrap detail-wrap bs-show';
+}
+
+function closeDetail(){
+  document.getElementById('detailSheet').className='bs-wrap detail-wrap bs-hidden';
+  selPOI=null;
+  drawRoute(null);
+  renderPOIs();
+  document.getElementById('nearbyWrap').className='bs-wrap nearby-wrap bs-show';
+  renderNearby();
+}
+
+function cycleR(){
+  rIdx=(rIdx+1)%3;
+  document.getElementById('dRing').setAttribute('r',radii[rIdx]*70/500);
+  renderPOIs();renderNearby();
+}
+
+function renderList(search=''){
+  let data=[...R];
+  if(fCat==='¥10内') data=data.filter(r=>r.pn===1);
+  else if(fCat==='人少') data=data.sort((a,b)=>a.crowd-b.crowd);
+  else if(fCat==='4.5+') data=data.filter(r=>parseFloat(r.stars)>=4.5);
+  else if(fCat==='东区'||fCat==='南区'||fCat==='西区'||fCat==='北区'||fCat==='校外') data=data.filter(r=>r.area===fCat);
+  else if(fCat) data=data.filter(r=>r.cat===fCat);
+  if(rangeFilterOn) data=data.filter(r=>inRange(r));
+  if(search) data=data.filter(r=>r.name.includes(search)||r.cat.includes(search)||r.area.includes(search));
+  const label=rangeFilterOn?`距离 ${radii[rIdx]}m 内 ${data.length} 家`:`全部 ${data.length} 家`;
+  document.getElementById('listModeLabel').textContent=label;
+  document.getElementById('listScroll').innerHTML='<div style="height:4px"></div>'+data.map(r=>{
+    const c=cInfo(r.crowd);
+    const bestP=r.prices.find(p=>p.best);
+    return `<div class="lcard ${openCard===r.id?'open':''}" id="lc${r.id}" onclick="toggleCard(${r.id})">
+      <div class="lc-img">
+        <img src="${r.img}" alt="${r.name}">
+        <span class="lc-bdg ${c.bc}">${c.t}</span>
+        ${r.friends?`<span class="lc-friend">👤${r.friends.join('·')}去过</span>`:''}
+      </div>
+      <div class="lc-body">
+        <div class="lc-name">${r.name}${r.warn?'<span class="warn-pip"></span>':''}</div>
+        <div class="lc-priority">
+          <span class="lc-dist">📍${r.dist}m</span>
+          <span style="color:var(--ink3);font-size:11px">·</span>
+          <span class="lc-wait-big">⏱${r.wait}min</span>
+          <span style="color:var(--ink3);font-size:11px">·</span>
+          <span class="lc-crowd-big" style="color:${r.crowd<40?'var(--green)':r.crowd>=70?'var(--red)':'var(--orange)'}">${c.t}</span>
+        </div>
+        <div class="lc-sub">
+          <span class="lc-stars">★${r.stars}</span>
+          <span class="lc-price">${r.price} · 人均约${r.pn===1?'¥15':r.pn===2?'¥30':'¥60'}</span>
+        </div>
+      </div>
+      <div class="price-pills">
+        ${r.prices.map(p=>`<span class="pp ${p.best?'best':''}"><span class="pp-plat">${p.p}</span>${p.v}${p.best?'✓':''}</span>`).join('')}
+      </div>
+      <div class="lc-tags">${r.tags.map(t=>`<span class="ltag">${t}</span>`).join('')}</div>
+      <div class="lc-expand">
+        <div class="ex-row">
+          <span class="ex-it">🔥人气<span class="ev">${r.crowd}%</span></span>
+          ${r.reserve?'<span class="ex-it">📅<span class="ev">可预约</span></span>':''}
+          ${r.delivery?'<span class="ex-it">🛵<span class="ev">有外卖</span></span>':''}
+        </div>
+        ${r.warn?`<div class="warn-row">⚠️ ${r.warn}</div>`:''}
+        <div class="ex-btns">
+          <button class="exb" onclick="ev2(event);sendPrompt('导航去${r.name}')">🗺 导航 ↗</button>
+          ${r.delivery?`<button class="exb go" onclick="ev2(event);sendPrompt('帮我用${bestP?bestP.p:'最低价'}在${r.name}下单')">🛵 最低价 ↗</button>`:''}
+          <button class="exb" onclick="ev2(event);sendPrompt('${r.name}的同学评价和必吃菜单')">📋 详情 ↗</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')+'<div style="height:80px"></div>';
+}
+function ev2(e){e.stopPropagation();}
+function toggleCard(id){openCard=openCard===id?null:id;renderList();}
+
+function showMapMode(){
+  document.getElementById('listPanel').classList.remove('show');
+  document.getElementById('mapChips').style.display='block';
+  document.getElementById('zoomControls').style.display='flex';
+  document.getElementById('nearbyWrap').className='bs-wrap nearby-wrap bs-show';
+  if(!selPOI) document.getElementById('detailSheet').className='bs-wrap detail-wrap bs-hidden';
+  renderPOIs();renderNearby();
+}
+function showListMode(){
+  document.getElementById('mapChips').style.display='none';
+  document.getElementById('zoomControls').style.display='none';
+  document.getElementById('nearbyWrap').className='bs-wrap nearby-wrap bs-hidden';
+  document.getElementById('detailSheet').className='bs-wrap detail-wrap bs-hidden';
+  document.getElementById('filterPanel').classList.remove('show');
+  selPOI=null;drawRoute(null);
+  document.getElementById('listPanel').classList.add('show');
+  renderList();
+}
+function hideDiscover(){
+  document.getElementById('listPanel').classList.remove('show');
+  document.getElementById('mapChips').style.display='none';
+  document.getElementById('zoomControls').style.display='none';
+  document.getElementById('nearbyWrap').className='bs-wrap nearby-wrap bs-hidden';
+  document.getElementById('detailSheet').className='bs-wrap detail-wrap bs-hidden';
+  document.getElementById('filterPanel').classList.remove('show');
+}
+function setView(v,el){
+  currentView=v;
+  document.getElementById('vt-map').classList.toggle('on',v==='map');
+  document.getElementById('vt-list').classList.toggle('on',v==='list');
+  if(currentTab!=='discover') return;
+  if(v==='map') showMapMode(); else showListMode();
+}
+function switchTab(t,el){
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');currentTab=t;
+  hideDiscover();
+  ['buddyPanel','commPanel','profilePanel'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  if(t==='discover'){if(currentView==='map') showMapMode(); else showListMode();}
+  else{const m={buddy:'buddyPanel',comm:'commPanel',profile:'profilePanel'};document.getElementById(m[t]).classList.add('show');}
+}
+function setF(el,v){document.querySelectorAll('.pfc').forEach(c=>c.classList.remove('on'));el.classList.add('on');fCat=v;renderList();}
+function setMF(el,v){document.querySelectorAll('.mfc').forEach(c=>c.classList.remove('on'));el.classList.add('on');mfCat=v;renderPOIs();renderNearby();}
+function setCt(el,v){document.querySelectorAll('.ct').forEach(c=>c.classList.remove('on'));el.classList.add('on');ctFil=v;renderComm();}
+function liveSearch(v){if(currentView==='list') renderList(v);}
+
+function renderGroups(){
+  document.getElementById('groupList').innerHTML=GROUPS.map(g=>`
+    <div class="gcard ${g.hot?'hot':''}">
+      <div class="gc-top"><div><div class="gc-r">${g.rest}</div><div class="gc-t">${g.time} · ${g.spots}</div></div><span class="ai-pill">${g.match}</span></div>
+      <div class="gc-avs">${g.members.map(m=>`<div class="mch"><img src="${AVS[m.av]}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0"><span class="mn">${m.n}</span></div>`).join('')}<button class="add-m">+</button></div>
+      <div class="gc-rs">${g.reasons.map((r,i)=>`<span class="gr ${i<2?'m':''}">${r}</span>`).join('')}</div>
+      <button class="gc-btn ${g.hot?'hot-btn':''}" onclick="sendPrompt('我要加入${g.rest}的饭局')">${g.hot?'立即加入 →':'申请加入 →'}</button>
+    </div>`).join('');
+}
+function renderComm(){
+  let data=COMM;
+  if(ctFil==='warn') data=data.filter(d=>d.type==='warn');
+  if(ctFil==='event') data=data.filter(d=>d.type==='event');
+  if(ctFil==='tips') data=data.filter(d=>d.type==='tips');
+  const statusClass={pending:'ws-pending',progress:'ws-progress',handled:'ws-handled'};
+  document.getElementById('commList').innerHTML=data.map((d,i)=>`
+    <div class="pcard ${d.type==='warn'?'warn':''}">
+      ${d.img?`<img src="${d.img}" style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:10px">`:''}
+      <div class="pc-hd">
+        <span class="plbl ${d.type==='warn'?'lbl-w':d.type==='event'?'lbl-e':'lbl-t'}">${d.type==='warn'?'预警':d.type==='event'?'活动':'攻略'}</span>
+        ${d.status?`<span class="warn-status ${statusClass[d.status]||'ws-pending'}">${d.status==='handled'?'✓':d.status==='progress'?'⚙':'!'} ${d.statusText}</span>`:''}
+        <span class="pt">${d.time}</span>
+      </div>
+      <div class="pc-title">${d.title}</div>
+      <div class="pc-body">${d.body}</div>
+      <div class="pc-foot"><div style="display:flex;align-items:center;gap:6px"><img src="${AVS[d.byAv]}" style="width:18px;height:18px;border-radius:50%;object-fit:cover"><span class="pc-by">${d.by}</span></div><button class="upv ${d.voted?'v':''}" onclick="vote(${i})">👍 ${d.up+(d.voted?1:0)}</button></div>
+    </div>`).join('')+'<div style="height:80px"></div>';
+}
+function vote(i){COMM[i].voted=!COMM[i].voted;renderComm();}
+
+renderPOIs();renderNearby();renderGroups();renderComm();
+</script>
